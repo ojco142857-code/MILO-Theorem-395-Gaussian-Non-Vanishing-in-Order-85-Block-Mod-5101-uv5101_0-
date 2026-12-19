@@ -1,0 +1,21 @@
+﻿=== VERIFICACION SERIAL LEAN 4.36.0 + MATHLIB — TEOREMA #395 DE MILO (uv5101_0) ===
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+--- [1/2] Compilacion de Teorema395NoAnulacionUV5101.lean ---
+'MILO.Teorema395.uv5101_0' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_1=0
+
+--- [2/2] Compilacion de Teorema395NoAnulacionUV5101Verificado.lean ---
+'MILO.Teorema395Verificado.uv5101_0' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.prime_5101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema395Verificado.norma_multiplicativa_gz' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.norma_unitaria_y_orden_h17_5101' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.equivalencia_gp_gpLin_bloque0' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.red_alg_5101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema395Verificado.no_anulacion_5_clases_h661_5101' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.cierre_subbloque_425_parejas_5101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema395Verificado.testigos_aritmeticos_uv5101_0' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema395Verificado.teorema_395_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2=0
+
+LEAN_ACTIVOS: 0

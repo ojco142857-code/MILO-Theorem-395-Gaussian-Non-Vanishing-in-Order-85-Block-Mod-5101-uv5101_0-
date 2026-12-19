@@ -1,0 +1,38 @@
+VERIFICACION FINAL LEAN 4.36.0 + MATHLIB
+Teorema #395 de MILO (uv5101_0 — No Anulación de Coordenadas Gaussianas en el Bloque Inicial de Orden 85 Módulo 5101)
+Fecha local (Honda, Tolima): 2026-12-18
+
+1. Toolchain y entorno:
+   - Lean: leanprover/lean4:v4.36.0 (x86_64-w64-windows-gnu)
+   - Mathlib: v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+   - Paquete Lake / Manifiesto: Teorema395NoAnulacionUV5101
+   - Ejecucion en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+2. Resultados de compilacion:
+   - Teorema395NoAnulacionUV5101.lean            -> EXIT_CODE=0 (0 errores, 0 advertencias, 0 sorry, 0 sorryAx)
+   - Teorema395NoAnulacionUV5101Verificado.lean  -> EXIT_CODE=0 (0 errores, 0 advertencias, 0 sorry, 0 sorryAx)
+   - Sin uso de native_decide en ningun modulo.
+
+3. Auditoria de axiomas (#print axioms):
+   - MILO.Teorema395.uv5101_0                                         : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.uv5101_0                               : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.prime_5101                             : [propext, Classical.choice, Quot.sound]
+   - MILO.Teorema395Verificado.norma_multiplicativa_gz                : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.norma_unitaria_y_orden_h17_5101        : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.equivalencia_gp_gpLin_bloque0          : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.red_alg_5101                           : [propext, Classical.choice, Quot.sound]
+   - MILO.Teorema395Verificado.no_anulacion_5_clases_h661_5101        : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.cierre_subbloque_425_parejas_5101      : [propext, Classical.choice, Quot.sound]
+   - MILO.Teorema395Verificado.testigos_aritmeticos_uv5101_0          : [propext, Quot.sound]
+   - MILO.Teorema395Verificado.teorema_395_maestro                    : [propext, Classical.choice, Quot.sound]
+
+4. Verificacion independiente en SymPy (aritmetica exacta):
+   - PRUEBAS/verificar_teorema_395_sympy.py -> TEOREMA_395_SYMPY_OK
+   - Comprobados primalidad de 5101, norma unitaria y orden exacto 425 = 5 * 85 de h17_5101,
+     no anulacion en los 84 exponentes 1 <= r <= 84, las 5 clases de h661_5101 y red_alg.
+
+5. Alcance honesto:
+   - Queda certificado incondicionalmente el bloque uv5101_0 (r in [0, 84]) y el subbloque
+     asociado de 425 parejas modulo 5101.
+   - Permanecen abiertos el cierre global de N3, el problema 8/9 positivo, un segundo 7/9
+     distinto de AB1 y el problema general 9/9 estrictamente positivo (omega(E) >= 4).

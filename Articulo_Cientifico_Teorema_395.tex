@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{164mm}
+\setlength{\oddsidemargin}{-2.4mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\textheight}{244mm}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newenvironment{proof}[1][Demostración]{\par\noindent\textbf{#1.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{No Anulación de Coordenadas Gaussianas en el Bloque Inicial de Orden $85$ Módulo $5101$ y Cierre del Subbloque de $425$ Parejas en la Progresión $d = 4080 t + 2$}\\[6pt]
+\large Teorema \#395 del Índice Maestro de MILO (\texttt{uv5101\_0})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{Honda, Tolima, 18 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se presenta y certifica formalmente en Lean~4.36.0 + Mathlib el \textbf{Teorema~\#395 del Índice Maestro de MILO} (\texttt{uv5101\_0}), originado en el Bloque Modular~4 del Código~\#3 (\texttt{FORMAL\_N3/Codigo03\_MILO4080\_661\_Bloque4\_CierreAmpliado\_945421.lean}) dentro del análisis de centros triprimos $N_3$ para el problema $9/9$ estrictamente positivo de cuadrados mágicos $3 \times 3$ de cuadrados perfectos. El teorema demuestra en el anillo gaussiano modular $G(\mathbb{Z}/5101\mathbb{Z}) = (\mathbb{Z}/5101\mathbb{Z})^2$ que, para la fase unitaria $h_{17,5101} = (3160, 2735)$ de orden exacto $425 = 5 \cdot 85$ y todo índice $r \in \{0, 1, \dots, 84\}$, la anulación de cualquiera de las dos coordenadas de $Z = \mathrm{gp}(h_{17,5101}, r)$ obliga necesariamente a $r = 0$. Junto con el extracto puro se formalizan cinco motores estructurales: (i)~la primalidad de $5101$, la norma unitaria de $h_{17,5101}$ y $h_{661,5101}$, y el orden exacto $425$; (ii)~la equivalencia exacta entre la exponenciación binaria \texttt{gp} y la potencia iterada lineal \texttt{gpLin} en todo el bloque $\mathrm{Fin}\,85$; (iii)~el puente algebraico \texttt{red\_alg\_5101} sobre el cuerpo $\mathbb{Z}/5101\mathbb{Z}$; (iv)~el cierre completo de las $425 = 5 \cdot 85$ parejas $(k, r) \in \mathrm{Fin}\,5 \times \mathrm{Fin}\,85$ con las cinco clases alcanzables $h_{661,5101}^{255k+2}$; y (v)~testigos exactos verificados en SymPy y Lean~4.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados mágicos $3 \times 3$ de cuadrados perfectos, Nivel~3 ($N_3$), aritmética gaussiana módulo $5101$, exponenciación binaria, no anulación de coordenadas, verificación formal en Lean~4.
+
+\section{Introducción y alcance del resultado}
+
+El proyecto \textbf{MILO} investiga el problema $9/9$ estrictamente positivo de cuadrados mágicos $3 \times 3$ con nueve cuadrados perfectos positivos distintos $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$), primitivos y con las ocho sumas mágicas iguales. Con los Niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) cerrados, el Bloque Modular~4 del Código~\#3 analiza el cierre ampliado de $945\,421$ parejas $(d, m)$ en la progresión $d = 4080 t + 2$ mediante dos módulos primos auxiliares: $s = 5101$ ($5 \cdot 425 = 2\,125$ parejas) y $s = 110\,977$ ($34 \cdot 27\,744 = 943\,296$ parejas).
+
+En $G(\mathbb{Z}/5101\mathbb{Z}) = \mathbb{Z}/5101\mathbb{Z} \times \mathbb{Z}/5101\mathbb{Z}$ con producto gaussiano $\mathrm{gm}((z_1, z_2), (w_1, w_2)) = (z_1 w_1 - z_2 w_2,\, z_1 w_2 + z_2 w_1)$, la fase unitaria asociada al primo $17$ es $h_{17,5101} = (3160, 2735)$, cuyo orden exacto es $425 = 5^2 \cdot 17 = 5 \cdot 85$. Para certificar sin \texttt{native\_decide} la no anulación de coordenadas en toda la órbita $[0, 425)$, el recorrido se particiona en cinco bloques consecutivos de longitud $85$: \texttt{uv5101\_0} ($[0, 85)$) hasta \texttt{uv5101\_4} ($[340, 425)$). El \textbf{Teorema~\#395} certifica el bloque inicial $[0, 85)$.
+
+\begin{theorem}[Teorema \#395 de MILO — \texttt{uv5101\_0}]
+En $G(\mathbb{Z}/5101\mathbb{Z})$, sea $h_{17,5101} = (3160, 2735)$ y sea $\mathrm{gp}(z, e)$ la exponenciación binaria con cota de recursión $16$. Para todo $r \in \{0, 1, \dots, 84\}$, si $Z = \mathrm{gp}(h_{17,5101}, r)$ satisface $Z_1 = 0 \lor Z_2 = 0$, entonces necesariamente $r = 0$.
+\end{theorem}
+
+\paragraph{Delimitación honesta del alcance.}
+El Teorema~\#395 y los cinco motores certificados en este paquete cierran de forma incondicional la no anulación de coordenadas de $h_{17,5101}^r$ en el bloque inicial $1 \le r \le 84$, la equivalencia entre exponenciación binaria y lineal en $\mathrm{Fin}\,85$, el puente algebraico \texttt{red\_alg\_5101} y el subbloque de $425 = 5 \cdot 85$ parejas $(k, r)$ módulo $5101$. Este resultado es un componente del cierre ampliado de $945\,421$ parejas del Código~\#3, pero no cierra por sí solo los bloques restantes ni el Nivel~3 global ($N_3$), ni el problema $8/9$, ni un segundo $7/9$ distinto de \texttt{AB1}, ni el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$), los cuales permanecen abiertos.
+
+\section{Motores algebraicos: orden exacto, exponenciación y puente \texttt{red\_alg}}
+
+\begin{proposition}[Motor 1 — Primalidad de $5101$, norma unitaria y orden $425$]
+El entero $5101$ es primo ($5101 \equiv 1 \pmod 4$). La norma cuadrática $\mathrm{gnorm}(z_1, z_2) = z_1^2 + z_2^2$ en $G(\mathbb{Z}/s\mathbb{Z})$ es multiplicativa: $\mathrm{gnorm}(\mathrm{gm}(z, w)) = \mathrm{gnorm}(z)\,\mathrm{gnorm}(w)$. Además, $h_{17,5101} = (3160, 2735)$ y $h_{661,5101} = (681, 995)$ tienen norma $1$ módulo $5101$, y $h_{17,5101}$ cumple:
+\[
+\mathrm{gp}(h_{17,5101}, 425) = (1, 0), \qquad \mathrm{gp}(h_{17,5101}, 85) \ne (1, 0), \qquad \mathrm{gp}(h_{17,5101}, 25) \ne (1, 0).
+\]
+\end{proposition}
+
+Como los divisores propios maximales de $425 = 5^2 \cdot 17$ son precisamente $425 / 5 = 85$ y $425 / 17 = 25$, las tres condiciones anteriores certifican que el orden multiplicativo exacto de $h_{17,5101}$ en $G(\mathbb{Z}/5101\mathbb{Z})$ es exactamente $425$. Al ser $425$ impar, la órbita nunca pasa por $(-1, 0)$ (carece de semiperíodo).
+
+\begin{proposition}[Motor 2 — Equivalencia de exponenciación binaria y lineal en $\mathrm{Fin}\,85$]
+Para todo $r \in \{0, 1, \dots, 84\}$, la exponenciación binaria \texttt{gp} con combustible $16$ coincide exactamente con la potencia iterada lineal \texttt{gpLin}:
+\[
+\mathrm{gp}(h_{17,5101}, r) = \mathrm{gpLin}(h_{17,5101}, r).
+\]
+\end{proposition}
+
+\begin{proposition}[Motor 3 — Puente algebraico \texttt{red\_alg\_5101} en el cuerpo $\mathbb{Z}/5101\mathbb{Z}$]
+Sean $u, v, U, V \in \mathbb{Z}/5101\mathbb{Z}$ con $U \ne 0$ y $V \ne 0$. Definiendo $D = v U + u V$ y $D' = v U - u V$, se cumple la equivalencia exacta:
+\[
+(D = D' \;\lor\; D + D' = 0) \iff (u = 0 \;\lor\; v = 0).
+\]
+\end{proposition}
+
+\begin{proof}
+En el cuerpo $\mathbb{Z}/5101\mathbb{Z}$ (donde $2 \ne 0$ pues $5101$ es primo impar), $D - D' = 2 u V$ y $D + D' = 2 v U$. Si $D = D'$, entonces $2 u V = 0$; como $2 \ne 0$ y $V \ne 0$ en un dominio íntegro, resulta $u = 0$. Si $D + D' = 0$, entonces $2 v U = 0$; como $2 \ne 0$ y $U \ne 0$, resulta $v = 0$. El recíproco es inmediato sustituyendo $u = 0$ o $v = 0$ en $D$ y $D'$.
+\end{proof}
+
+\section{Cierre del subbloque de $425$ parejas y testigos exactos}
+
+Como $\gcd(4080, 1275) = 255$ y $1275 / 255 = 5$, la progresión $d = 4080 t + 2$ alcanza exactamente cinco clases módulo $1275$: $d_k = 255 k + 2$ ($k = 0, 1, 2, 3, 4$). La Tabla~\ref{tab:clases5101} muestra las cinco fases $H_k = \mathrm{gp}(h_{661,5101}, 255 k + 2)$ (todas con ambas coordenadas no nulas) junto con muestras representativas de la órbita $\mathrm{gp}(h_{17,5101}, r)$ en $0 \le r \le 84$. Combinando \texttt{no\_anulacion\_5\_clases\_h661\_5101}, \texttt{red\_alg\_5101} y \texttt{uv5101\_0}, queda probado el Motor~4 (\texttt{cierre\_subbloque\_425\_parejas\_5101}): en las $5 \times 85 = 425$ parejas $(k, r)$, la condición $D = D' \lor D + D' = 0$ fuerza $r = 0$.
+
+\begin{table}[ht]
+\centering
+\caption{Izquierda: las $5$ clases alcanzables $h_{661,5101}^{255k+2}$. Derecha: testigos de $\mathrm{gp}(h_{17,5101}, r)$ en $r \in [0, 84]$.}
+\label{tab:clases5101}
+\footnotesize
+\begin{tabular}{r r c | r c c}
+\hline
+$k$ & $d_k = 255k+2$ & $h_{661,5101}^{d_k} \in G(\mathbb{Z}/5101\mathbb{Z})$ & $r$ & $\mathrm{gp}(h_{17,5101}, r)$ & Norma mod $5101$ \\
+\hline
+0 & $2$    & $(4240, 3425)$ & 0  & $(1, 0)$       & $1$ (anula $Z_2$) \\
+1 & $257$  & $(3238, 4307)$ & 1  & $(3160, 2735)$ & $1$ \\
+2 & $512$  & $(3300, 1853)$ & 2  & $(784, 3012)$  & $1$ \\
+3 & $767$  & $(2348, 4923)$ & 10 & $(1894, 3479)$ & $1$ \\
+4 & $1022$ & $(2177, 795)$  & 42 & $(4636, 1004)$ & $1$ \\
+-- & --    & Todas con $U, V \ne 0$ & 84 & $(3965, 4864)$ & $1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+Ambos módulos del paquete fueron compilados en serie bajo Lean~4.36.0 + Mathlib (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}), con \texttt{EXIT\_CODE = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS: 0}. La Tabla~\ref{tab:lean395} detalla todas las declaraciones certificadas y sus axiomas.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondencia formal en Lean~4.36.0 + Mathlib para el Teorema~\#395 de MILO.}
+\label{tab:lean395}
+\footnotesize
+\begin{tabular}{p{0.40\linewidth} p{0.34\linewidth} p{0.20\linewidth}}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{MILO.Teorema395.uv5101\_0} & Extracto puro: $\forall r \in \mathrm{Fin}\,85,\; \mathrm{checkUV5101}(r)$ & \texttt{[propext, Quot.sound]} \\
+\texttt{prime\_5101} & Primalidad exacta $\mathrm{Nat.Prime}\; 5101$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{norma\_multiplicativa\_gz} & $\mathrm{gnorm}(\mathrm{gm}(z, w)) = \mathrm{gnorm}(z)\,\mathrm{gnorm}(w)$ & \texttt{[propext, Quot.sound]} \\
+\texttt{norma\_unitaria\_y\_orden\_h17\_5101} & Normas unitarias y orden exacto $425 = 5 \cdot 85$ & \texttt{[propext, Quot.sound]} \\
+\texttt{equivalencia\_gp\_gpLin\_bloque0} & $\mathrm{gp} = \mathrm{gpLin}$ en todo $r \in \mathrm{Fin}\,85$ & \texttt{[propext, Quot.sound]} \\
+\texttt{red\_alg\_5101} & Equivalencia $(D = D' \lor D + D' = 0) \iff (u = 0 \lor v = 0)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{no\_anulacion\_5\_clases\_h661\_5101} & No anulación de las $5$ clases $255 k + 2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{cierre\_subbloque\_425\_parejas\_5101} & Cierre completo de las $425$ parejas $(k, r)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{testigos\_aritmeticos\_uv5101\_0} & Testigos en $r \in \{0, 1, 2, 42, 84\}$ & \texttt{[propext, Quot.sound]} \\
+\texttt{teorema\_395\_maestro} & Integración unificada de los cinco motores & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{milo-cod03}
+G.~A.~Rojas Avilés, \emph{Módulo formal \texttt{FORMAL\_N3/Codigo03\_MILO4080\_661\_Bloque4\_CierreAmpliado\_945421.lean} (líneas 30--100, Código~\#3)}, Repositorio MILO, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-indice}
+G.~A.~Rojas Avilés, \emph{Índice Maestro Inmutable de Teoremas de MILO (\texttt{INDICE\_TEOREMAS\_MILO.md}, Teorema~\#395)}, MILO, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-cuaderno}
+G.~A.~Rojas Avilés, \emph{Cuaderno Acumulativo de Investigación MILO y Cuaderno de Teoremas MILO}, ediciones fechadas en \texttt{PDF/}, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-demo395}
+G.~A.~Rojas Avilés, \emph{Demostración Completa del Teorema~\#395 de MILO (\texttt{Demostracion\_Completa\_Teorema\_395.pdf})}, documento adjunto en este paquete, Honda, Tolima, Colombia, 2026.
+\end{thebibliography}
+
+\end{document}
